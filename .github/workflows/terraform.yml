@@ -24,24 +24,24 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
-        working-directory: ./infrasense
+        
 
       - name: Terraform Validate
         run: terraform validate
-        working-directory: ./infrasense
+        
 
       - name: Terraform Plan
         run: terraform plan -out=tfplan
-        working-directory: ./infrasense
+        
 
       - name: Upload Plan Artifact
         if: startsWith(github.ref, 'refs/heads/feature/')
         uses: actions/upload-artifact@v4
         with:
           name: tfplan
-          path: ./infrasense/tfplan
+          path: ./tfplan
 
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main'
         run: terraform apply -auto-approve tfplan
-        working-directory: ./infrasense
+        working-directory: ./test
