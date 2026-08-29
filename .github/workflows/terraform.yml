@@ -39,7 +39,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tfplan
-          path: ./tfplan
+          path: ./test/tfplan
 
       - name: Terraform Apply
         if: github.ref == 'refs/heads/main'
